@@ -21,8 +21,10 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Pasang Android SDK
-        uses: android-actions/setup-android@v3
+      # Runner ubuntu-latest sudah membawa Android SDK. Cukup pastikan lisensi diterima
+      # supaya Gradle bisa mengunduh platform yang kurang (compileSdk 36).
+      - name: Terima lisensi Android SDK
+        run: yes | sdkmanager --licenses > /dev/null || true
 
       # Zip proyek tidak menyertakan gradlew, jadi Gradle 9.3.1 dipasang langsung.
       - name: Pasang Gradle 9.3.1

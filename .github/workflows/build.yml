@@ -33,7 +33,7 @@ jobs:
           gradle-version: 9.3.1
 
       - name: Build APK debug
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: gradle assembleDebug --no-daemon --console=plain
 
       - name: Unggah APK
         uses: actions/upload-artifact@v4
